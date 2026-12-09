@@ -75,6 +75,7 @@ type ProjectMediaItem = {
   label: string;
   type: "video" | "image";
   src: string;
+  mimeType?: string;
 };
 
 type ProjectItem = {
@@ -116,9 +117,9 @@ const projects: ProjectItem[] = [
     statusLabel: "LIVE DEMO & SYSTEM",
     image: "./login.jpeg",
     media: [
-      { label: "POS Demo", type: "video", src: "./batapos-demo.mp4" },
-      { label: "Dashboard", type: "video", src: "./dashboard.mp4" },
-      { label: "Inventory", type: "image", src: "./Dashboard-demo.gif" },
+      { label: "POS Demo", type: "video", src: "./bata-pos", mimeType: "video/mp4" },
+      { label: "Dashboard", type: "video", src: "./dashboard.mp4", mimeType: "video/mp4" },
+      { label: "Inventory", type: "video", src: "./inventory.mp4", mimeType: "video/mp4" },
       { label: "Roles & Login", type: "image", src: "./login.jpeg" },
     ],
     githubUrl: "https://github.com/safi2211",
@@ -305,14 +306,16 @@ function ProjectCard({ project }: { project: ProjectItem & { number: string } })
           currentMedia.type === "video" ? (
             <video
               key={currentMedia.src}
-              src={currentMedia.src}
+              preload="metadata"
               controls
               autoPlay
               muted
               loop
               playsInline
               style={{ objectFit: "contain", width: "100%", height: "100%" }}
-            />
+            >
+              <source src={currentMedia.src} type={currentMedia.mimeType ?? "video/mp4"} />
+            </video>
           ) : (
             <img
               src={currentMedia.src}
