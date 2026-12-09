@@ -343,3 +343,41 @@ h1, h2, h3, p { margin-top: 0; }.hero h1 { max-width: 610px; margin: 21px 0 16px
 @media (prefers-reduced-motion: reduce) { 
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } 
 }
+
+/* Bata POS Multi-Media Tabs & Video Support */
+.project-card__image video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.project-media-tabs {
+  position: absolute;
+  z-index: 3;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-media-tabs button {
+  padding: 5px 9px;
+  background: rgba(7, 28, 51, 0.88);
+  border: 1px solid rgba(50, 211, 229, 0.45);
+  color: #d6fafc;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.project-media-tabs button.active,
+.project-media-tabs button:hover {
+  background: #32d3e5;
+  color: #06213a;
+  border-color: #32d3e5;
+}
