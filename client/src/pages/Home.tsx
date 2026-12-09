@@ -71,7 +71,27 @@ const skillGroups = [
   },
 ];
 
-const projects = [
+type ProjectMediaItem = {
+  label: string;
+  type: "video" | "image";
+  src: string;
+};
+
+type ProjectItem = {
+  date: string;
+  title: string;
+  description: string;
+  tools: string[];
+  insight: string;
+  cue: string;
+  statusLabel: string;
+  image: string;
+  media?: ProjectMediaItem[];
+  githubUrl: string | null;
+  liveUrl: string | null;
+};
+
+const projects: ProjectItem[] = [
   {
     date: "2026-08-01",
     title: "Sales Performance Analysis Dashboard",
@@ -80,9 +100,29 @@ const projects = [
     tools: ["Power BI", "Excel", "DAX"],
     insight: "Combines regional trends, category breakdown, and profitability across customer segments into a unified interactive canvas.",
     cue: "REVENUE · REGION · MARGIN",
+    statusLabel: "DEVELOPING CASE STUDY",
     image: "./Dashboard-demo.gif",
     githubUrl: "https://github.com/safi2211/power-bi-sales-dashboard",
     liveUrl: null,
+  },
+  {
+    date: "2026-07-15",
+    title: "Bata POS & Inventory Management System",
+    description:
+      "Multi-Branch POS & Inventory System · Oracle APEX & PL/SQL\n\nBuilt as a University of Dhaka (MIS) database project, every sale deducts stock only from the selling branch with SELECT ... FOR UPDATE row locking and full transaction rollback, generates printable JSON (apex_json) invoices, enforces role- and branch-based access on the server, and powers a branch-wise dashboard with KPIs, 7-day sales, top products, and restock alerts.",
+    tools: ["Oracle APEX", "PL/SQL", "Oracle SQL", "HTML/CSS/JS"],
+    insight: "Enforces transaction-safe branch stock deduction and server-side role/branch access across Head Branch and individual store managers.",
+    cue: "APEX · PL/SQL · MULTI-BRANCH",
+    statusLabel: "LIVE DEMO & SYSTEM",
+    image: "./login.jpeg",
+    media: [
+      { label: "POS Demo", type: "video", src: "./batapos-demo.mp4" },
+      { label: "Dashboard", type: "video", src: "./dashboard.mp4" },
+      { label: "Inventory", type: "image", src: "./Dashboard-demo.gif" },
+      { label: "Roles & Login", type: "image", src: "./login.jpeg" },
+    ],
+    githubUrl: "https://github.com/safi2211",
+    liveUrl: "https://oracleapex.com/ords/r/safimis18/bata-pos/login",
   },
   {
     date: "2026-07-01",
@@ -92,6 +132,7 @@ const projects = [
     tools: ["Excel", "Power BI", "SQL"],
     insight: "The published case study will focus on one practical pattern across customers, products, or sales.",
     cue: "SEGMENTS · PATTERNS · SALES",
+    statusLabel: "DEVELOPING CASE STUDY",
     image: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663908287859/BCYRowZcFnqKtFoU.png",
     githubUrl: null,
     liveUrl: null,
@@ -104,6 +145,7 @@ const projects = [
     tools: ["Python", "Pandas", "Matplotlib"],
     insight: "The final write-up will name the analytical question and the most useful observation from the dataset.",
     cue: "CLEAN · EXPLORE · EXPLAIN",
+    statusLabel: "DEVELOPING CASE STUDY",
     image: "https://files.manuscdn.com/user_upload_by_module/session_file/310519663908287859/ITuLfJgwlhKGmHiR.png",
     githubUrl: null,
     liveUrl: null,
@@ -251,6 +293,103 @@ function PlaceholderAction({ children }: { children: string }) {
   );
 }
 
+function ProjectCard({ project }: { project: ProjectItem & { number: string } }) {
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
+  const mediaList = project.media && project.media.length > 0 ? project.media : null;
+  const currentMedia = mediaList ? mediaList[activeMediaIndex] : null;
+
+  return (
+    <article className="project-card">
+      <div className="project-card__image" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
+        {currentMedia ? (
+          currentMedia.type === "video" ? (
+            <video
+              key={currentMedia.src}
+              src={currentMedia.src}
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              style={{ objectFit: "contain", width: "100%", height: "100%" }}
+            />
+          ) : (
+            <img
+              src={currentMedia.src}
+              alt={`${project.title} - ${currentMedia.label}`}
+              style={{ objectFit: "contain", width: "100%", height: "100%" }}
+            />
+          )
+        ) : (
+          <img src={project.image} alt={project.title} style={{ objectFit: "contain", width: "100%", height: "100%" }} />
+        )}
+
+        <div className="project-card__number">{project.number}</div>
+        <div className="project-card__data-overlay">
+          <span>{project.cue}</span>
+          <i />
+          <span>MS SIGNAL BRIEF</span>
+        </div>
+
+        {mediaList && (
+          <div className="project-media-tabs" role="tablist" aria-label={`${project.title} media`}>
+            {mediaList.map((item, idx) => (
+              <button
+                key={item.label}
+                type="button"
+                role="tab"
+                aria-selected={activeMediaIndex === idx}
+                className={activeMediaIndex === idx ? "active" : ""}
+                onClick={() => setActiveMediaIndex(idx)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <span className="project-card__status">{project.statusLabel}</span>
+      </div>
+
+      <div className="project-card__content">
+        <div>
+          <div className="project-card__label">Project {project.number}<ArrowRight size={15} /></div>
+          <h3>{project.title}</h3>
+          <p style={{ whiteSpace: "pre-line" }}>
+            {project.description}
+          </p>
+          <div className="project-card__tools">
+            {project.tools.map((tool) => <span key={tool}>{tool}</span>)}
+          </div>
+        </div>
+
+        <div>
+          <div className="project-card__insight">
+            <span>CURRENT ANALYTICAL ANGLE</span>
+            <p>{project.insight}</p>
+          </div>
+
+          <div className="project-card__actions">
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noreferrer" className="placeholder-action">
+                Live APEX POS <ExternalLink size={14} />
+              </a>
+            )}
+            {project.githubUrl ? (
+              <a href={project.githubUrl} target="_blank" rel="noreferrer" className="placeholder-action">
+                GitHub repository <ExternalLink size={14} />
+              </a>
+            ) : (
+              <PlaceholderAction>GitHub repository</PlaceholderAction>
+            )}
+            <PlaceholderAction>{project.number === "04" ? "Project brief" : "Dashboard brief"}</PlaceholderAction>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -346,49 +485,7 @@ export default function Home() {
             <SectionHeading number="03" eyebrow="Selected work" title="Featured projects" text="Real-world data analytics case studies." />
             <div className="projects-list">
               {sortedProjects.map((project) => (
-                <article className="project-card" key={project.number}>
-                  <div className="project-card__image" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <img src={project.image} alt={project.title} style={{ objectFit: "contain", width: "100%", height: "100%" }} />
-                    <div className="project-card__number">{project.number}</div>
-                    <div className="project-card__data-overlay">
-                      <span>{project.cue}</span>
-                      <i />
-                      <span>MS SIGNAL BRIEF</span>
-                    </div>
-                    <span className="project-card__status">DEVELOPING CASE STUDY</span>
-                  </div>
-
-                  <div className="project-card__content">
-                    <div>
-                      <div className="project-card__label">Project {project.number}<ArrowRight size={15} /></div>
-                      <h3>{project.title}</h3>
-                      <p style={{ whiteSpace: "pre-line" }}>
-                        {project.description}
-                      </p>
-                      <div className="project-card__tools">
-                        {project.tools.map((tool) => <span key={tool}>{tool}</span>)}
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="project-card__insight">
-                        <span>CURRENT ANALYTICAL ANGLE</span>
-                        <p>{project.insight}</p>
-                      </div>
-
-                      <div className="project-card__actions">
-                        {project.githubUrl ? (
-                          <a href={project.githubUrl} target="_blank" rel="noreferrer" className="placeholder-action">
-                            GitHub repository <ExternalLink size={14} />
-                          </a>
-                        ) : (
-                          <PlaceholderAction>GitHub repository</PlaceholderAction>
-                        )}
-                        <PlaceholderAction>{project.number === "03" ? "Project brief" : "Dashboard brief"}</PlaceholderAction>
-                      </div>
-                    </div>
-                  </div>
-                </article>
+                <ProjectCard key={`${project.title}-${project.date}`} project={project} />
               ))}
             </div>
           </div>
