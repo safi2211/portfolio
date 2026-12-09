@@ -117,7 +117,7 @@ const projects: ProjectItem[] = [
     statusLabel: "LIVE DEMO & SYSTEM",
     image: "./login.jpeg",
     media: [
-      { label: "POS Demo", type: "video", src: "./bata-pos", mimeType: "video/mp4" },
+      { label: "POS Demo", type: "video", src: "./pos-demo.mp4", mimeType: "video/mp4" },
       { label: "Dashboard", type: "video", src: "./dashboard.mp4", mimeType: "video/mp4" },
       { label: "Inventory", type: "video", src: "./inventory.mp4", mimeType: "video/mp4" },
       { label: "Roles & Login", type: "image", src: "./login.jpeg" },
